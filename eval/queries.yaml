@@ -1,0 +1,15 @@
+# Fixed query set for the stage 1 vs 2 vs 3 comparison (proposal.md §5).
+#
+# Schema per entry:
+#   id: short stable identifier, used in results/ output
+#   text: the query text
+#   ambiguous: true for the deliberately ambiguous queries (§2.3), used to
+#     compute the "accuracy on ambiguous subset" metric
+#   ground_truth_chunk_ids: manually labeled once the corpus is indexed and
+#     chunk ids are known (§5.1) — deliberately left empty here, since it
+#     depends on corpus content that doesn't exist yet in this repo.
+queries:
+  - id: q01
+    text: "Which language introduced garbage collection first?"
+    ambiguous: true
+    ground_truth_chunk_ids: []
