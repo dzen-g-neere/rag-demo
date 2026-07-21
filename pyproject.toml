@@ -11,6 +11,7 @@ dependencies = [
     "pyyaml>=6.0",
     "matplotlib>=3.9",
     "pandas>=2.2",
+    "wikipedia>=1.4.0",
 ]
 
 [project.scripts]
@@ -36,6 +37,7 @@ src = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not integration'"
 markers = [
     "integration: slow tests that call real local models via Ollama",
 ]
