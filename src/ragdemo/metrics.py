@@ -34,9 +34,12 @@ class QueryLog:
     stage: str
     retrieved_ids: list[str]
     rewritten_query: str | None = None
+    first_rewritten_query: str | None = None
     llm_call_count: int = 0
     retrieval_latency_ms: float = 0.0
     generation_latency_ms: float = 0.0
+    rewrite_latency_ms: float = 0.0
+    retry_attempted: bool = False
     answer: str = ""
 
 
