@@ -83,6 +83,16 @@ uv run ragdemo fetch "Kotlin (programming language)" "Swift (programming languag
 
 Run `uv run ragdemo --help` or `uv run ragdemo <command> --help` for the full flag reference.
 
+**Fetching more articles**: Wikipedia's API policy requires a User-Agent that identifies the
+client and gives a contact point. The shipped default has no email in it, so before running
+`ragdemo fetch` set your own:
+
+```bash
+export RAGDEMO_WIKIPEDIA_USER_AGENT="ragdemo/0.1 (contact: you@example.com)"
+```
+
+(You don't need this to run `ragdemo index`/`query`/`eval` against the already-committed corpus.)
+
 ### `ragdemo eval` output
 
 Writes to `results/`:

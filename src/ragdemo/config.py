@@ -9,7 +9,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 _DEFAULT_WIKIPEDIA_USER_AGENT = (
     "ragdemo/0.1 (educational RAG demo project, corpus acquisition step; "
-    "contact: )"
+    "contact: set RAGDEMO_WIKIPEDIA_USER_AGENT)"
 )
 
 
