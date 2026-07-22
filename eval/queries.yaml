@@ -5,11 +5,68 @@
 #   text: the query text
 #   ambiguous: true for the deliberately ambiguous queries (§2.3), used to
 #     compute the "accuracy on ambiguous subset" metric
-#   ground_truth_chunk_ids: manually labeled once the corpus is indexed and
-#     chunk ids are known (§5.1) — deliberately left empty here, since it
-#     depends on corpus content that doesn't exist yet in this repo.
+#   ground_truth_chunk_ids: chunk ids from `ragdemo chunks` (format
+#     "<doc-stem>-<index>"), manually verified against each chunk's actual
+#     text before labeling — re-verify after any change to chunk_size_tokens
+#     /chunk_overlap_tokens in config.py, since that shifts chunk boundaries
+#     and these ids.
 queries:
   - id: q01
     text: "Which language introduced garbage collection first?"
     ambiguous: true
-    ground_truth_chunk_ids: []
+    ground_truth_chunk_ids: ["lisp-programming-language-9", "lisp-programming-language-2"]
+
+  - id: q02
+    text: "What year was the first FORTRAN compiler delivered?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["fortran-1"]
+
+  - id: q03
+    text: "What does the acronym COBOL stand for?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["cobol-0"]
+
+  - id: q04
+    text: "Who created the Python programming language?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["python-programming-language-0"]
+
+  - id: q05
+    text: "What company originally developed the Go programming language?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["go-programming-language-0"]
+
+  - id: q06
+    text: "Which company created Rust, and what memory-safety guarantee is it known for?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["rust-programming-language-0", "rust-programming-language-1"]
+
+  - id: q07
+    text: "What programming paradigm does Prolog use?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["prolog-0"]
+
+  - id: q08
+    text: "What was ALGOL's most significant influence on later programming language design?"
+    ambiguous: false
+    ground_truth_chunk_ids: ["algol-1", "algol-0"]
+
+  - id: q09
+    text: "Java vs snake named language"
+    ambiguous: true
+    ground_truth_chunk_ids: ["python-programming-language-0", "java-programming-language-0"]
+
+  - id: q10
+    text: "Why is JavaScript named after Java?"
+    ambiguous: true
+    ground_truth_chunk_ids: ["javascript-1"]
+
+  - id: q11
+    text: "Which language was built around the idea that a program should recover automatically when part of it fails?"
+    ambiguous: true
+    ground_truth_chunk_ids: ["erlang-programming-language-5", "erlang-programming-language-4"]
+
+  - id: q12
+    text: "Since COBOL was originally designed for scientific computing rather than business data processing, which industries adopted it first?"
+    ambiguous: true
+    ground_truth_chunk_ids: ["cobol-0"]
