@@ -40,14 +40,16 @@ things. [`notebooks/04_comparison.ipynb`](notebooks/04_comparison.ipynb) breaks 
 
 ```mermaid
 flowchart LR
-    Q[query] --> RW["LLM rewrite<br/>(stage 3 only)"]
-    Q --> R
-    RW --> R["retrieve top-k<br/>ChromaDB + nomic-embed-text"]
-    R -->|stage 1: top 5| G["generate<br/>llama3.1:8b"]
-    R -->|stages 2-3: top 20| X["cross-encoder rerank<br/>ms-marco-MiniLM"]
-    X -->|best 5| G
-    G -->|"stage 3: 'INSUFFICIENT CONTEXT'<br/>→ rewrite again, once"| RW
+    Q([Query]) --> R[Retrieve]
+    Q -.->|stage 3| RW[Rewrite query]
+    RW --> R
+    R -->|"stage 1: top 5"| G[Generate answer]
+    R -->|"stages 2, 3: top 20"| X[Rerank]
+    X -->|"top 5"| G
+    G -.->|"retry once"| RW
 ```
+
+Dotted arrows run only in stage 3.
 
 1. **Naive retrieval:** embed the query, take the top-k by cosine similarity, and pass them straight to the LLM.
 2. **Cross-encoder re-ranking:** fetch more candidates (20), rescore each against the query with a cross-encoder, and keep the best 5.
