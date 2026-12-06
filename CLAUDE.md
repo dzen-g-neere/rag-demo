@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Pre-implementation. The repository currently contains only `proposal.md` (the spec) and IDE/venv scaffolding — no application code, dependency manifest, or tooling exists yet. `proposal.md` is the authoritative source for scope, model choices, and methodology; treat it as the spec to implement against, not background reading.
+Implemented: library in `src/ragdemo/`, CLI, tests (unit / integration / notebooks), walkthrough notebooks, CI. `proposal.md` remains the authoritative source for scope, model choices, and methodology.
 
 ## Operating rules (non-negotiable)
 
@@ -39,4 +39,11 @@ Favor clarity and small, well-named modules over cleverness — this pipeline wi
 
 ## Commands
 
-No build/lint/test tooling exists yet. Once a dependency manifest and test setup are added, record the actual commands here (env setup, running each pipeline stage, running the eval harness) — don't leave this section stale.
+- Env setup: `uv sync` (dev group incl. pytest, ruff, jupyter, nbclient)
+- Fast tests (models faked, also run in CI): `uv run pytest`
+- Real-model tests (Ollama running): `uv run pytest -m integration`
+- Lint: `uv run ruff check .` (covers notebooks too)
+- Pipeline: `uv run ragdemo index` → `uv run ragdemo query "<q>" --stats` / `uv run ragdemo eval`
+- Notebooks: `uv run jupyter lab notebooks/` (01 builds the index; 04 needs no models)
+
+Keep this section current when tooling changes.
